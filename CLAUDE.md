@@ -26,7 +26,7 @@ There is no test framework or test script yet.
 - Child components (all in `src/`, props flow down and new data flows up through a callback):
   - `Summary` takes `transactions` and calculates the income, expense and balance totals.
   - `TransactionForm` keeps its own field state, builds the new transaction and passes it to `App` through `onAdd`.
-  - `TransactionList` keeps its own filter state (type and category) and filters `transactions` on every render.
+  - `TransactionList` keeps its own filter state (type and category) and filters `transactions` on every render. Each row has a Delete button that asks for confirmation with `window.confirm`, then calls `onDelete(id)`; `App` removes the transaction.
 - Each component has its own file in `src/` with a default export. State that only one component uses stays in that component; only state shared between components is lifted into `App`.
 - Transaction shape: `{ id, description, amount: number, type: "income" | "expense", category, date: "YYYY-MM-DD" }`. New transactions get their `id` from `Date.now()`.
 
