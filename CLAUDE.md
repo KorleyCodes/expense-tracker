@@ -27,11 +27,10 @@ There is no test framework or test script yet.
   - the form fields (description, amount, type, category) and the filters (type, category), each in its own `useState`.
   - totals (income, expenses, balance) and the filtered list, recalculated on every render.
   - a hard-coded `categories` array that feeds both the form dropdown and the filter dropdown.
-- Transaction shape: `{ id, description, amount, type: "income" | "expense", category, date: "YYYY-MM-DD" }`. New transactions get their `id` from `Date.now()`.
+- Transaction shape: `{ id, description, amount: number, type: "income" | "expense", category, date: "YYYY-MM-DD" }`. New transactions get their `id` from `Date.now()`.
 
 ## Known issues (intentional, from the course setup)
 
-- `amount` is stored as a **string**, both in the seed data and from the form input. Because of that, the `reduce` totals in `App.jsx` join the numbers together as text instead of adding them, so Income, Expenses and Balance come out wrong.
 - The seed entry "Freelance Work" has `type: "expense"` but `category: "salary"`.
 
 ## Lint notes
