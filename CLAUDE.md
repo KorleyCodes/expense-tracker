@@ -22,11 +22,12 @@ There is no test framework or test script yet.
 
 - Plain JavaScript (JSX), React 19 and Vite 7. There's no TypeScript, router, state library or backend.
 - `src/main.jsx` mounts `<App />` inside `StrictMode`. `src/index.css` holds global styles and `src/App.css` holds the app styles.
-- **The whole app lives in one component, `src/App.jsx`.** That component holds:
-  - the transactions list in `useState`, seeded with hard-coded sample data. Nothing is saved, so the list resets when the page reloads.
-  - the form fields (description, amount, type, category) and the filters (type, category), each in its own `useState`.
-  - totals (income, expenses, balance) and the filtered list, recalculated on every render.
-  - a hard-coded `categories` array that feeds both the form dropdown and the filter dropdown.
+- `src/App.jsx` owns the only shared state: the `transactions` array in `useState`, seeded with hard-coded sample data. Nothing is saved, so the list resets when the page reloads. It also defines the `categories` array at module level and passes it to the form and the list.
+- Child components (all in `src/`, props flow down and new data flows up through a callback):
+  - `Summary` takes `transactions` and calculates the income, expense and balance totals.
+  - `TransactionForm` keeps its own field state, builds the new transaction and passes it to `App` through `onAdd`.
+  - `TransactionList` keeps its own filter state (type and category) and filters `transactions` on every render.
+- Each component has its own file in `src/` with a default export. State that only one component uses stays in that component; only state shared between components is lifted into `App`.
 - Transaction shape: `{ id, description, amount: number, type: "income" | "expense", category, date: "YYYY-MM-DD" }`. New transactions get their `id` from `Date.now()`.
 
 ## Known issues (intentional, from the course setup)
