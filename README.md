@@ -5,7 +5,7 @@ A simple finance tracker built with React. Record your income and expenses, see 
 ## Features
 
 - **Summary cards**: total income, total expenses and the balance, updated as you add or delete transactions
-- **Spending by category**: a pie chart of your expenses, with the amount and percentage for each category
+- **Spending by category**: a bar chart of your expenses, biggest category first, with the amount for each
 - **Add transactions** with a description, amount, type (income or expense) and category
 - **Filter** the list by type and by category
 - **Delete transactions**, with a confirmation prompt so nothing is removed by accident
@@ -14,7 +14,7 @@ A simple finance tracker built with React. Record your income and expenses, see 
 
 - [React 19](https://react.dev/)
 - [Vite 7](https://vite.dev/) for the dev server and build
-- [Recharts 3](https://recharts.github.io/) for the pie chart
+- [Recharts 3](https://recharts.github.io/) for the bar chart
 - ESLint for linting
 
 ## Getting started
@@ -44,7 +44,7 @@ Then open http://localhost:5173 in your browser.
 src/
 ├── App.jsx              # Holds the list of transactions and puts the page together
 ├── Summary.jsx          # Income, expense and balance cards
-├── SpendingChart.jsx    # Pie chart of expenses by category
+├── SpendingChart.jsx    # Bar chart of expenses by category
 ├── TransactionForm.jsx  # Form for adding a transaction
 ├── TransactionList.jsx  # Filters and the transactions table, with delete buttons
 ├── App.css              # App styles
@@ -58,7 +58,7 @@ This project started from the starter code of [Mosh Hamedani's Claude Code cours
 - **Fixed the totals bug**: amounts were stored as text, so the totals were joined together instead of added up
 - **Refactored** the single large `App` component into smaller `Summary`, `TransactionForm` and `TransactionList` components
 - **Added deleting** transactions with a confirmation prompt
-- **Added a pie chart** showing spending by category
+- **Added a bar chart** showing spending by category
 
 ## Limitations
 

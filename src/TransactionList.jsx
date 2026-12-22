@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { formatCurrency } from './currency.js'
 
 function TransactionList({ transactions, categories, onDelete }) {
   const [filterType, setFilterType] = useState("all");
@@ -52,7 +53,7 @@ function TransactionList({ transactions, categories, onDelete }) {
               <td>{t.description}</td>
               <td>{t.category}</td>
               <td className={t.type === "income" ? "income-amount" : "expense-amount"}>
-                {t.type === "income" ? "+" : "-"}${t.amount}
+                {t.type === "income" ? "+" : "-"}{formatCurrency(t.amount)}
               </td>
               <td>
                 <button className="delete-btn" onClick={() => handleDeleteClick(t)}>Delete</button>
